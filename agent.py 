@@ -1,0 +1,46 @@
+from google import genai
+from google.genai import types
+from PIL import Image
+import json
+
+
+def generate_quiz_json_from_image(image_path, target_language="Korean"): 
+    client = genai.Client(api_key="AIzaSyB_26cTuRohypPhyf_pkFwKY7YOK22fKIA")
+    target_language = "Korean"
+    source_language = "English"
+
+    prompt = f"""
+
+        Detect the primary object in this image. 
+
+        Look at this image and identify 5 objects or words visible in it.
+        Generate a vocabulary quiz in {target_language}.
+        
+        Return ONLY valid JSON in this format:
+        {{
+        "vocabulary": [
+            {{"word": "{target_language} word", "translation": "English meaning", "pronunciation": "how to say it"}}
+        ],
+        "quiz": [
+            {{"question": "How do you say 'apple' in {target_language}?", "answer": "manzana", "options": ["manzana", "casa", "perro", "libro"]}}
+        ]
+        }}
+        """
+
+
+    image = Image.open(image_path)
+
+    config = types.GenerateContentConfig(
+    response_mime_type="application/json"
+    )
+
+    response = client.models.generate_content(model="gemini-3-flash-preview",
+                                            contents=[image, prompt],
+                                            config=config
+                                            )
+
+
+    print(response) 
+
+
+ #after we generate the quiz json, we have to actually build the quiz visuals as well as connect the geminini 
