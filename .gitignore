@@ -1,2 +1,6 @@
 .DS_Store
 images/
+package-lock.json
+package.json
+tsconfig.json
+
